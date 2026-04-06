@@ -27,7 +27,7 @@ export default function Signup() {
         {error && <div style={styles.error}>{error}</div>}
         {success && <div style={styles.success}>{success}</div>}
         <form onSubmit={handleSubmit}>
-          <label style={styles.label}>Name (20-60 characters)</label>
+          <label style={styles.label}>Name (5-60 characters)</label>
           <input style={styles.input} placeholder="Your full name" value={form.name}
             onChange={e => setForm({...form, name: e.target.value})} required />
           <label style={styles.label}>Email</label>

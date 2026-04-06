@@ -18,8 +18,8 @@ const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 router.post('/signup', async (req, res) => {
   const { name, email, password, address } = req.body;
 
-  if (!name || name.length < 20 || name.length > 60)
-    return res.status(400).json({ message: 'Name must be 20-60 characters' });
+  if (!name || name.length < 5 || name.length > 60)
+    return res.status(400).json({ message: 'Name must be 5-60 characters' });
   if (!validateEmail(email))
     return res.status(400).json({ message: 'Invalid email format' });
   if (!validatePassword(password))
